@@ -5,7 +5,7 @@ export function BrandBanner({ className }: { className?: string }) {
   return (
     <h1 className={className}>
       <Image
-        src="/jasoos-banner.png"
+        src="/knight-fall-banner.png"
         alt="Jasoos"
         width={2172}
         height={724}
