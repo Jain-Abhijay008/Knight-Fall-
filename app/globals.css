@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --border-radius: 5px;
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
+
+  --heading-font-weight: 700;
+  --base-font-weight: 500;
+
+  /*
+   * Night market: the Jasoos banner's palette. Deep navy night, marigold gold for actions,
+   * festival vermilion for danger. Chosen with the ui-ux-pro-max guidance for games
+   * ("immersion first", "dark felt + gold accent") instead of a light paper look.
+   * Contrast (WCAG): text on night 17.1:1 (on cards 14.5:1), muted text 10.5:1 (8.9:1),
+   * night text on gold 10.3:1, gold borders vs night 6.1:1.
+   */
+  --background: #0b0e21;
+  --secondary-background: #171d45;
+  --foreground: #fff1d6;
+  --main-foreground: #0b0e21;
+  --main: #f2b33d;
+  --border: #b8892f;
+  --ring: #ffd27a;
+  --overlay: rgb(5 7 15 / 0.82);
+  --shadow: 4px 4px 0px 0px #04050d;
+
+  --chart-1: #f2b33d;
+  --chart-2: #4aa8ff;
+  --chart-3: #ef6a3a;
+  --chart-4: #2ec4a0;
+  --chart-5: #a78bfa;
+  --chart-active-dot: #fff1d6;
+}
+
+/* The app is dark-only; .dark mirrors :root so nothing flips if the class is ever added. */
+.dark {
+  --background: #0b0e21;
+  --secondary-background: #171d45;
+  --foreground: #fff1d6;
+  --main-foreground: #0b0e21;
+  --main: #f2b33d;
+  --border: #b8892f;
+  --ring: #ffd27a;
+  --shadow: 4px 4px 0px 0px #04050d;
+  --chart-active-dot: #fff1d6;
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-background: var(--background);
+  --color-secondary-background: var(--secondary-background);
+  --color-foreground: var(--foreground);
+  --color-main-foreground: var(--main-foreground);
+  --color-border: var(--border);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+
+  /* Legacy aliases */
+  --color-primary: var(--main);
+  --color-primary2: var(--chart-3);
+  /* ink is always the darkest night (game backdrop, image fades), never the text colour. */
+  --color-ink: #05070f;
+  --color-paper: var(--background);
+  --color-inksoft: #cdbf9e;
+  --color-surface: var(--secondary-background);
+
+  /* Game semantic hues */
+  /* Lifted to ~70% lightness so they stay readable (>= 4.5:1) on the night background. */
+  --color-bold: oklch(70% 0.17 35);
+  --color-cautious: oklch(74% 0.1 230);
+  --color-cunning: oklch(74% 0.12 295);
+  --color-kind: oklch(76% 0.13 150);
+  --color-health: oklch(68% 0.19 30);
+  --color-clock: oklch(74% 0.12 295);
+  --color-rupees: oklch(82% 0.14 80);
+  --color-karma: oklch(74% 0.1 230);
+
+  --spacing-boxShadowX: 4px;
+  --spacing-boxShadowY: 4px;
+  --spacing-reverseBoxShadowX: -4px;
+  --spacing-reverseBoxShadowY: -4px;
+
+  --radius-base: 5px;
+
+  --shadow-shadow: var(--shadow);
+  --shadow-nav: 4px 4px 0px 0px var(--border);
+
+  --font-weight-base: var(--base-font-weight);
+  --font-weight-heading: var(--heading-font-weight);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-base;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    /* A warm lantern glow at the top and a faint marigold dot grid: festive, but cheap to paint. */
+    background-image:
+      radial-gradient(60rem 28rem at 50% -8rem, rgb(242 179 61 / 0.14), transparent 70%),
+      radial-gradient(circle at 1px 1px, rgb(242 179 61 / 0.07) 1px, transparent 0);
+    background-size: auto, 22px 22px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--main);
+    color: var(--main-foreground);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+/* ---- Animations ---- */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.05) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.16) translate(-1.5%, -1.5%);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 20s ease-out forwards;
+}
+
+@keyframes kenburns-subtle {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.04) translate(-0.5%, -0.5%);
+  }
+}
+.animate-kenburns-subtle {
+  animation: kenburns-subtle 20s ease-out forwards;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--main) 28%, transparent),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-breathe {
+  animation: breathe 1.4s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-shadow-soft {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
